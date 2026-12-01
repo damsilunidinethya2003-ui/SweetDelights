@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Order | Sweet Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+
+    <nav class="main-nav">
+        <div class="nav-links">
+            <a href="index.php">Home</a>
+            <a href="cakes.php">Cakes</a>
+            <a href="cart.html">Cart</a>
+            <a href="order.html" class="active">Custom Order</a>
+        </div>
+    </nav>
+
+    <section class="order-section fade-in">
+        <div class="order-container">
+            <div class="order-card">
+                <div class="order-header">
+                    <h2>Custom Cake Order</h2>
+                    <p>Handcrafted to your specific vision</p>
+                </div>
+
+                <div id="status-container"></div>
+
+                <form action="order.php" method="POST" class="custom-order-form">
+                    <div class="input-group">
+                        <label><i class="fas fa-birthday-cake"></i> Cake Type</label>
+                        <select name="cake_type" required>
+                            <option value="Birthday Cake">Birthday Cake</option>
+                            <option value="Wedding Cake">Wedding Cake</option>
+                            <option value="Anniversary Cake">Anniversary Cake</option>
+                            <option value="Custom Cake">Custom Cake</option>
+                            <option value="Celebration Cake">Celebrations Cake</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-utensils"></i> Preferred Flavor</label>
+                        <select name="flavor" required>
+                            <option value="" disabled selected>-- Select a Cake Flavor --</option>
+    
+    <option value="Royal Floral">Royal Floral</option>
+    <option value="Golden Marble">Golden Marble</option>
+    <option value="The Dark Knight">The Dark Knight</option>
+    
+    <option value="Chocolate Truffle">Chocolate Truffle</option>
+    <option value="Black Magic">Black Magic</option>
+    <option value="Coffee Opera">Coffee Opera</option>
+    <option value="Hazelnut Praline">Hazelnut Praline</option>
+    
+    <option value="Crimson Velvet">Crimson Red Velvet</option>
+    <option value="White Forest Silk">White Forest Silk</option>
+    <option value="Strawberry Bliss">Strawberry Bliss</option>
+    <option value="Blueberry Luxe">Blueberry Luxe</option>
+    <option value="Mango Tango">Mango Tango</option>
+    
+    <option value="Vanilla Bean Dream">Vanilla Bean Dream</option>
+    <option value="Matcha Zen">Matcha Zen</option>
+    <option value="Pistachio Rose">Pistachio Rose</option>
+    <option value="Tiramisu Classico">Tiramisu Classico</option>
+    <option value="Lemon Zest Gateau">Lemon Zest Gateau</option>
+    <option value="Salted Caramel">Salted Caramel Crunch</option>
+    <option value="Rainbow Fantasy">Rainbow Fantasy</option>
+    
+    <option value="Velvet Cupcakes">Velvet Cupcakes (Pack)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label><i class="fas fa-pen-fancy"></i> Message on Cake</label>
+                        <input type="text" name="message" placeholder="e.g. Happy 21st Birthday Sarah" required>
+                    </div>
+
+                    <button type="submit" class="place-order-btn">
+                        <span>Confirm Custom Order</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Check for success or error status in the URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const status = urlParams.get('status');
+        const container = document.getElementById('status-container');
+
+        if (status === 'success') {
+            container.innerHTML = `
+                <div style="background: rgba(46, 204, 113, 0.2); color: #2ecc71; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid #2ecc71;">
+                    <i class="fas fa-check-circle"></i> Order placed! We'll contact you soon.
+                </div>`;
+        } else if (status === 'error') {
+            container.innerHTML = `
+                <div style="background: rgba(231, 76, 60, 0.2); color: #e74c3c; padding: 15px; border-radius: 8px; margin-bottom: 20px; text-align: center; border: 1px solid #e74c3c;">
+                    <i class="fas fa-exclamation-circle"></i> Error saving order. Please try again.
+                </div>`;
+        }
+
+        // Trigger animations
+        window.onload = () => document.querySelector('.fade-in').classList.add('visible');
+    </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sweet Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme login-body">
+
+<nav class="glass-nav" style="background-color: black;">
+    <div class="logo">
+            <i class="fas fa-birthday-cake"></i> Sweet Delights
+        </div>
+        
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.php"><i class="fas fa-user-plus"></i> Register</a>
+    </div>
+</nav>
+
+<section class="login-wrapper fade-in">
+    <div class="glass-card">
+        <div class="login-header">
+            <div class="brand-circle">
+                <i class="fas fa-cookie-bite"></i>
+            </div>
+            <h2>Welcome Back</h2>
+            <p>Savor the sweetness once more</p>
+        </div>
+        
+        <form action="login.php" method="POST" class="luxury-form">
+            <div class="input-field">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" name="email" placeholder="yourname@email.com" required>
+            </div>
+            
+            <div class="input-field">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="premium-btn">
+                <span>Login to Account</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            
+            <div class="form-footer">
+                <p>New to the shop? <a href="register.php">Create an Account</a></p>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    window.addEventListener('load', () => {
+        document.querySelector('.fade-in').classList.add('visible');
+    });
+</script>
+
+</body>
+</html>

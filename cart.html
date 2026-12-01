@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Sweet Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme cart-page">
+
+    <nav class="glass-nav" style="background-color: black;">
+    <div class="logo">
+            <i class="fas fa-birthday-cake"></i> Sweet Delights
+        </div>
+
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="cakes.html">Cakes</a>
+            <a href="about.html">Our Story</a>
+            <a href="feedback.html">Feedback</a>
+            <a href="cart.html" class="active">
+                <i class="fas fa-shopping-cart" alt="cart"></i> (<span id="cart-count">0</span>)
+            </a>
+            <a href="login.html"><i class="fas fa-user" alt="login"></i></a>
+        </div>
+    </nav>
+
+    <header class="cart-hero fade-in">
+        <div class="hero-content">
+            <h1>Your Selection</h1>
+            <p>Review your handcrafted treats before checkout.</p>
+        </div>
+    </header>
+
+    <section class="container cart-container">
+        <div class="cart-layout">
+            
+            <div class="cart-items-wrapper">
+                <div id="cart-display-list">
+                    </div>
+                <div class="cart-actions fade-in">
+                    <button class="clear-cart-btn" onclick="clearCart()">
+                        <i class="fas fa-trash-alt"></i> Clear All Items
+                    </button>
+                </div>
+            </div>
+
+            <div class="cart-summary-card fade-in">
+                <h3>Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span>Rs. <span id="subtotal">0</span></span>
+                </div>
+                <div class="summary-line">
+                    <span>Delivery</span>
+                    <span class="free-text" style="color: #2ecc71; font-weight: 600;">FREE</span>
+                </div>
+                <hr style="border: 0; border-top: 1px solid #333; margin: 20px 0;">
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span style="color: #d63384;">Rs. <span id="total-price">0</span></span>
+                </div>
+                <a href="order.html" class="checkout-btn">Proceed to Order</a>
+                <p style="text-align: center; margin-top: 15px; color: #666; font-size: 0.9rem;">
+                    <i class="fas fa-lock"></i> Secure Checkout
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer-luxury">
+        <p>&copy; 2026 Sweet Delights Cake Shop | Handcrafted Excellence</p>
+    </footer>
+
+    <script src="cart.js"></script>
+    <script>
+        /**
+         * Renders the cart items and updates the summary values
+         */
+        function renderCartPage() {
+            let cart = JSON.parse(localStorage.getItem('cakeCart')) || [];
+            let displayContainer = document.getElementById('cart-display-list');
+            let subtotalDisplay = document.getElementById('subtotal');
+            let totalDisplay = document.getElementById('total-price');
+            let totalPrice = 0;
+
+            // Handle Empty Cart State
+            if (cart.length === 0) {
+                displayContainer.innerHTML = `
+                    <div class="empty-cart-msg fade-in" style="text-align: center; padding: 50px;">
+                        <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #333; margin-bottom: 20px;"></i>
+                        <p style="font-size: 1.4rem; color: #888;">Your cart is empty.</p>
+                        <a href="cakes.html" class="checkout-btn" style="display:inline-block; width:auto; margin-top:20px; padding: 10px 40px;">Browse Cakes</a>
+                    </div>`;
+                subtotalDisplay.innerText = "0";
+                totalDisplay.innerText = "0";
+            } else {
+                // Build the list of items
+                displayContainer.innerHTML = ''; 
+                cart.forEach((item, index) => {
+                    displayContainer.innerHTML += `
+                        <div class="cart-item-card fade-in">
+                            <div class="item-info">
+                                <h4>${item.name}</h4>
+                                <p class="item-category" style="color: #d63384; font-size: 0.8rem; letter-spacing: 1px;">SIGNATURE SELECTION</p>
+                            </div>
+                            <div class="item-price-section">
+                                <span class="price-label">Rs. ${item.price.toLocaleString()}</span>
+                                <button class="remove-item" onclick="removeItem(${index})" style="background:none; border:none; color:#ff4d4d; cursor:pointer; font-size:1.2rem;">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>`;
+                    totalPrice += item.price;
+                });
+
+                // Update the Summary Sidebar
+                subtotalDisplay.innerText = totalPrice.toLocaleString();
+                totalDisplay.innerText = totalPrice.toLocaleString();
+            }
+
+            // Update the Navigation Count
+            if (typeof updateCartCount === "function") {
+                updateCartCount();
+            }
+
+            // Trigger animations to make elements visible
+            triggerCartAnimations();
+        }
+
+        /**
+         * Forces all .fade-in elements to become visible
+         */
+        function triggerCartAnimations() {
+            const animatedElements = document.querySelectorAll('.fade-in');
+            setTimeout(() => {
+                animatedElements.forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 100);
+        }
+
+        /**
+         * Removes a specific item from the cart
+         */
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cakeCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cakeCart', JSON.stringify(cart));
+            renderCartPage(); // Re-render immediately
+        }
+
+        /**
+         * Clears the entire cart
+         */
+        function clearCart() {
+            if(confirm("Empty your cart?")) {
+                localStorage.removeItem('cakeCart');
+                renderCartPage();
+            }
+        }
+
+        // Initialize page on load
+        window.onload = renderCartPage;
+    </script>
+</body>
+</html>

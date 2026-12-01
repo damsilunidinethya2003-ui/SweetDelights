@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Sweet Delights</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme login-body">
+
+<nav class="glass-nav" style="background-color: black;">
+    <div class="logo">
+            <i class="fas fa-birthday-cake"></i> Sweet Delights
+        </div>
+        
+    <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+    </div>
+</nav>
+
+<section class="login-wrapper fade-in">
+    <div class="glass-card">
+        <div class="login-header">
+            <div class="brand-circle">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <h2>Join the Delight</h2>
+            <p>Create an account to start ordering</p>
+        </div>
+        
+        <form action="register.php" method="POST" class="luxury-form">
+            <div class="input-field">
+                <label><i class="fas fa-user"></i> Full Name</label>
+                <input type="text" name="fullname" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-field">
+                <label><i class="fas fa-envelope"></i> Email Address</label>
+                <input type="email" name="email" placeholder="john@example.com" required>
+            </div>
+            
+            <div class="input-field">
+                <label><i class="fas fa-lock"></i> Password</label>
+                <input type="password" name="password" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="premium-btn">
+                <span>Create Account</span>
+                <i class="fas fa-check"></i>
+            </button>
+            
+            <div class="form-footer">
+                <p>Already a member? <a href="login.html">Login here</a></p>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    window.addEventListener('load', () => {
+        document.querySelector('.fade-in').classList.add('visible');
+    });
+</script>
+</body>
+</html>
